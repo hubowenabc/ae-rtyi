@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>触控面板</title>
+  <link rel="stylesheet" href="overlay.css">
+</head>
+<body>
+  <div class="panel">
+    <div class="drag-bar">
+      <span class="drag-title">触控面板</span>
+      <button class="drag-close" id="btnHide" title="隐藏面板">—</button>
+    </div>
+
+    <div class="stage">
+      <div class="dpad">
+        <button class="dpad-btn up" data-key="w" title="前进 W">▲</button>
+        <button class="dpad-btn left" data-key="a" title="左移 A">◀</button>
+        <button class="dpad-btn down" data-key="s" title="后退 S">▼</button>
+        <button class="dpad-btn right" data-key="d" title="右移 D">▶</button>
+      </div>
+
+      <div class="actions">
+        <div class="row">
+          <button class="act-btn mouse-left" data-mouse="left" title="攻击/挖掘（鼠标左键）">攻</button>
+          <button class="act-btn jump" data-key="space" title="跳跃（空格）">跳</button>
+          <button class="act-btn mouse-right" data-mouse="right" title="放置/使用（鼠标右键）">放</button>
+        </div>
+        <div class="row">
+          <button class="act-btn sneak" data-key="shift" title="潜行（Shift）">潜</button>
+          <button class="act-btn sprint" data-key="ctrl" title="疾跑（Ctrl）">跑</button>
+          <button class="act-btn inv" data-key="e" title="物品栏（E）">栏</button>
+        </div>
+        <div class="hotbar">
+          <button class="hot-btn" data-key="1">1</button>
+          <button class="hot-btn" data-key="2">2</button>
+          <button class="hot-btn" data-key="3">3</button>
+          <button class="hot-btn" data-key="4">4</button>
+          <button class="hot-btn" data-key="5">5</button>
+          <button class="hot-btn" data-key="6">6</button>
+          <button class="hot-btn" data-key="7">7</button>
+          <button class="hot-btn" data-key="8">8</button>
+          <button class="hot-btn" data-key="9">9</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="overlay-render.js"></script>
+</body>
+</html>
