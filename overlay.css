@@ -1,0 +1,133 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  font-family: "Microsoft YaHei", system-ui, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden;
+}
+
+.panel {
+  width: 340px;
+  padding: 10px;
+  border-radius: 16px;
+  background: rgba(20, 22, 30, 0.55);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.drag-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 26px;
+  padding: 0 4px;
+  -webkit-app-region: drag;
+  margin-bottom: 8px;
+}
+
+.drag-title {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.drag-close {
+  -webkit-app-region: no-drag;
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.drag-close:hover { background: rgba(255, 255, 255, 0.25); }
+
+.stage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* 方向盘 */
+.dpad {
+  position: relative;
+  width: 132px;
+  height: 132px;
+}
+
+.dpad-btn {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.dpad-btn:active, .dpad-btn.pressed {
+  background: rgba(120, 130, 255, 0.55);
+}
+
+.dpad-btn.up    { left: 44px; top: 0; }
+.dpad-btn.left  { left: 0;    top: 44px; }
+.dpad-btn.down  { left: 44px; top: 88px; }
+.dpad-btn.right { left: 88px; top: 44px; }
+
+/* 动作区 */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+.act-btn {
+  flex: 1;
+  height: 46px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.act-btn:active, .act-btn.pressed { background: rgba(120, 130, 255, 0.55); }
+
+.mouse-left  { background: rgba(220, 90, 90, 0.35); }
+.mouse-right { background: rgba(90, 150, 220, 0.35); }
+
+.hotbar {
+  display: flex;
+  gap: 4px;
+}
+
+.hot-btn {
+  flex: 1;
+  height: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.hot-btn:active, .hot-btn.pressed { background: rgba(120, 130, 255, 0.55); }
