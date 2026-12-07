@@ -1,0 +1,34 @@
+{
+  "name": "ae-rtyi",
+  "version": "1.0.0",
+  "description": "AE RTYI - 改编版独立项目",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^32.2.0",
+    "electron-builder": "^25.1.0"
+  },
+  "build": {
+    "appId": "com.aerty1.launcher",
+    "productName": "AE RTYI",
+    "files": [
+      "**/*",
+      "!dist/**",
+      "!**/*.log",
+      "!test-*.js"
+    ],
+    "asarUnpack": [
+      "**/node_modules/koffi/**"
+    ],
+    "win": {
+      "icon": "assets/icons/AEler.png"
+    }
+  },
+  "dependencies": {
+    "adm-zip": "^0.6.1",
+    "koffi": "^3.4.1"
+  }
+}
