@@ -53,21 +53,34 @@ html, body {
   text-overflow: ellipsis;
 }
 
-/* 视角拖动区（铺满中部，置于按钮下层） */
+/* 视角拖动区（铺满整屏，置于控件下层） */
 .look-zone {
   position: absolute;
   inset: 0;
   z-index: 1;
 }
 
-/* 左下摇杆 */
-.stick {
+/* 左右两半面板 */
+.left-panel,
+.right-panel {
   position: absolute;
-  left: calc(env(safe-area-inset-left, 0px) + 18px);
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 26px);
-  width: 148px;
-  height: 148px;
+  top: 0;
+  height: 100%;
+  width: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   z-index: 20;
+}
+
+.left-panel  { left: 0; }
+.right-panel { right: 0; }
+
+/* 左半屏大摇杆 */
+.stick {
+  position: relative;
+  width: min(44vw, 44vh);
+  height: min(44vw, 44vh);
 }
 
 .stick-base {
@@ -82,38 +95,29 @@ html, body {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 62px;
-  height: 62px;
+  width: 40%;
+  height: 40%;
   border-radius: 50%;
   transform: translate(-50%, -50%);
   background: rgba(120, 130, 255, 0.55);
   border: 1px solid rgba(255, 255, 255, 0.25);
 }
 
-/* 右下动作区 */
+/* 右半屏动作网格：2 列 3 行 */
 .actions {
-  position: absolute;
-  right: calc(env(safe-area-inset-right, 0px) + 18px);
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 70px);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  z-index: 20;
-}
-
-.act-row {
-  display: flex;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, min-content);
+  gap: clamp(10px, 2.4vw, 16px);
 }
 
 .act-btn {
-  width: 62px;
-  height: 62px;
+  width: min(26vw, 26vh);
+  height: min(26vw, 26vh);
   border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 16px;
+  border-radius: 18px;
   background: rgba(255, 255, 255, 0.14);
   color: rgba(255, 255, 255, 0.92);
-  font-size: 17px;
+  font-size: clamp(18px, 3.4vw, 24px);
   cursor: pointer;
   touch-action: none;
 }
@@ -134,18 +138,18 @@ html, body {
   bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
   transform: translateX(-50%);
   display: flex;
-  gap: 6px;
+  gap: clamp(5px, 1.4vw, 8px);
   z-index: 20;
 }
 
 .hot-btn {
-  width: 38px;
-  height: 38px;
+  width: min(11vw, 11vh);
+  height: min(11vw, 11vh);
   border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 10px;
+  border-radius: 12px;
   background: rgba(255, 255, 255, 0.1);
   color: rgba(255, 255, 255, 0.85);
-  font-size: 14px;
+  font-size: clamp(14px, 2.4vw, 18px);
   cursor: pointer;
   touch-action: none;
 }
@@ -171,10 +175,8 @@ html, body {
 
 .note ul { margin: 8px 0 0 16px; line-height: 1.6; opacity: 0.85; }
 
-/* 横屏高度较矮时收紧按钮 */
+/* 竖屏或矮屏时收紧一档 */
 @media (max-height: 420px) {
-  .stick { width: 120px; height: 120px; }
-  .stick-nub { width: 50px; height: 50px; }
-  .act-btn { width: 52px; height: 52px; font-size: 15px; }
-  .actions { bottom: calc(env(safe-area-inset-bottom, 0px) + 56px); }
+  .stick { width: min(36vw, 36vh); height: min(36vw, 36vh); }
+  .act-btn { width: min(22vw, 22vh); height: min(22vw, 22vh); }
 }

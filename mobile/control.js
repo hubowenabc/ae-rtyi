@@ -76,12 +76,10 @@ document.querySelectorAll('[data-mouse]').forEach(function (el) {
   })
 })
 
-// ===== 左下移动摇杆 =====
+// ===== 移动摇杆 =====
 var stick = document.getElementById('stick')
 var nub = document.getElementById('stickNub')
-var R = 56       // 摇杆最大位移半径
-var DEAD = 12    // 死区，避免轻微抖动误触
-var stickState = { id: null, cx: 0, cy: 0 }
+var stickState = { id: null, cx: 0, cy: 0, R: 56, DEAD: 12 }
 var stickKeys = []
 
 function setStickKeys(next) {
@@ -94,14 +92,14 @@ function moveStick(e) {
   var dx = e.clientX - stickState.cx
   var dy = e.clientY - stickState.cy
   var dist = Math.hypot(dx, dy)
-  if (dist > R) {
-    dx = dx / dist * R
-    dy = dy / dist * R
+  if (dist > stickState.R) {
+    dx = dx / dist * stickState.R
+    dy = dy / dist * stickState.R
   }
   nub.style.transform = 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px))'
   var keys = []
-  if (Math.abs(dx) > DEAD) keys.push(dx > 0 ? 'd' : 'a')
-  if (Math.abs(dy) > DEAD) keys.push(dy > 0 ? 's' : 'w')
+  if (Math.abs(dx) > stickState.DEAD) keys.push(dx > 0 ? 'd' : 'a')
+  if (Math.abs(dy) > stickState.DEAD) keys.push(dy > 0 ? 's' : 'w')
   setStickKeys(keys)
 }
 
@@ -118,6 +116,8 @@ stick.addEventListener('pointerdown', function (e) {
   var rect = stick.getBoundingClientRect()
   stickState.cx = rect.left + rect.width / 2
   stickState.cy = rect.top + rect.height / 2
+  stickState.R = rect.width / 2 - rect.width * 0.18
+  stickState.DEAD = stickState.R * 0.22
   try { stick.setPointerCapture(e.pointerId) } catch (err) {}
   moveStick(e)
 })
