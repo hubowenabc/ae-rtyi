@@ -4,7 +4,8 @@ set -e
 # 清除格式异常的代理变量
 unset HTTP_PROXY HTTPS_PROXY http_proxy https_proxy ALL_PROXY all_proxy PROXY
 
-export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+export JAVA_HOME=/home/user/jdk17/jdk-17.0.20.1+1
+export PATH="$JAVA_HOME/bin:$PATH"
 export ANDROID_HOME=/home/user/android-sdk
 BT="$ANDROID_HOME/build-tools/34.0.0"
 AJAR="$ANDROID_HOME/platforms/android-34/android.jar"
