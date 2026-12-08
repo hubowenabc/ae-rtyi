@@ -1,0 +1,180 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: rgba(16, 18, 26, 0.72);
+  font-family: "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  color: rgba(255, 255, 255, 0.92);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  overscroll-behavior: none;
+  position: fixed;
+  inset: 0;
+}
+
+/* 顶部栏 */
+.topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: calc(env(safe-area-inset-top, 0px) + 10px) 14px 8px;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.brand {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.brand span {
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.7;
+  margin-left: 6px;
+}
+
+.status {
+  font-size: 12px;
+  opacity: 0.8;
+  max-width: 55%;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 视角拖动区（铺满中部，置于按钮下层） */
+.look-zone {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* 左下摇杆 */
+.stick {
+  position: absolute;
+  left: calc(env(safe-area-inset-left, 0px) + 18px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 26px);
+  width: 148px;
+  height: 148px;
+  z-index: 20;
+}
+
+.stick-base {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.stick-nub {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(120, 130, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* 右下动作区 */
+.actions {
+  position: absolute;
+  right: calc(env(safe-area-inset-right, 0px) + 18px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 70px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 20;
+}
+
+.act-row {
+  display: flex;
+  gap: 10px;
+}
+
+.act-btn {
+  width: 62px;
+  height: 62px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 17px;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.act-btn.pressed {
+  background: rgba(120, 130, 255, 0.6);
+}
+
+.mouse-left  { background: rgba(220, 90, 90, 0.38); }
+.mouse-right { background: rgba(90, 150, 220, 0.38); }
+.sneak       { background: rgba(90, 190, 130, 0.32); }
+.sprint      { background: rgba(220, 170, 80, 0.32); }
+
+/* 底部快捷栏 */
+.hotbar {
+  position: absolute;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 20;
+}
+
+.hot-btn {
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.hot-btn.pressed { background: rgba(120, 130, 255, 0.55); }
+
+/* 说明（可折叠，放右上角，不遮挡按键） */
+.note {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 44px);
+  right: 14px;
+  width: 240px;
+  max-width: 70vw;
+  z-index: 40;
+  font-size: 12px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.note summary { cursor: pointer; opacity: 0.9; }
+
+.note ul { margin: 8px 0 0 16px; line-height: 1.6; opacity: 0.85; }
+
+/* 横屏高度较矮时收紧按钮 */
+@media (max-height: 420px) {
+  .stick { width: 120px; height: 120px; }
+  .stick-nub { width: 50px; height: 50px; }
+  .act-btn { width: 52px; height: 52px; font-size: 15px; }
+  .actions { bottom: calc(env(safe-area-inset-bottom, 0px) + 56px); }
+}

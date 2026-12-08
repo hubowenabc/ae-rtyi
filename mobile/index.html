@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>AE RTYI · 触屏版</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">AE RTYI <span>触屏版</span></div>
+    <div class="status" id="status">待机</div>
+  </header>
+
+  <!-- 视角拖动区：在画面空白处左右/上下拖动来转视角 -->
+  <section class="look-zone" id="lookZone" aria-label="视角拖动区"></section>
+
+  <!-- 左下：移动摇杆 -->
+  <div class="stick" id="stick">
+    <div class="stick-base"></div>
+    <div class="stick-nub" id="stickNub"></div>
+  </div>
+
+  <!-- 右下：动作按键 -->
+  <div class="actions">
+    <div class="act-row">
+      <button class="act-btn mouse-left" data-mouse="left" title="攻击/挖掘">攻</button>
+      <button class="act-btn jump" data-key="space" title="跳跃">跳</button>
+      <button class="act-btn mouse-right" data-mouse="right" title="放置/使用">放</button>
+    </div>
+    <div class="act-row">
+      <button class="act-btn sneak" data-key="shift" title="潜行（蹲）">蹲</button>
+      <button class="act-btn sprint" data-key="ctrl" title="疾跑">跑</button>
+      <button class="act-btn inv" data-key="e" title="物品栏">栏</button>
+    </div>
+  </div>
+
+  <!-- 底部：快捷栏 1-9 -->
+  <nav class="hotbar">
+    <button class="hot-btn" data-key="1">1</button>
+    <button class="hot-btn" data-key="2">2</button>
+    <button class="hot-btn" data-key="3">3</button>
+    <button class="hot-btn" data-key="4">4</button>
+    <button class="hot-btn" data-key="5">5</button>
+    <button class="hot-btn" data-key="6">6</button>
+    <button class="hot-btn" data-key="7">7</button>
+    <button class="hot-btn" data-key="8">8</button>
+    <button class="hot-btn" data-key="9">9</button>
+  </nav>
+
+  <!-- 界面内说明（不依赖外部文档） -->
+  <details class="note">
+    <summary>使用与打包说明</summary>
+    <ul>
+      <li>本页面是触屏操作界面层：摇杆移动，右侧按键攻击/放置/跳跃/蹲伏/疾跑/物品栏，中间空白区拖动转视角，底部为快捷栏 1-9。</li>
+      <li>要把本界面装进安卓安装包（APK），需要在带 Android SDK / Android Studio 的环境里用 WebView 或 Capacitor 套壳；当前云端环境未安装安卓构建工具，不能直接产出 .apk。</li>
+      <li>手机本地运行 Minecraft Java 版还需要移植版运行时（例如 PojavLauncher 一类），本界面不替代游戏运行时。</li>
+    </ul>
+  </details>
+
+  <script src="control.js"></script>
+</body>
+</html>
