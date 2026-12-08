@@ -1,9 +1,20 @@
 // AE RTYI 触屏版控制层
-// 预留桥接接口：将来套 WebView / Capacitor 壳时，覆写下面三个方法把输入送进运行时。
+// 桥接层：优先调用安卓壳注入的 window.AndroidBridge；在普通浏览器预览时空跑。
+// 原生侧接口见 MainActivity.Bridge：keyDown/keyUp、mouseDown/mouseUp、look。
 window.MobileBridge = {
-  onKey: function (name, state) {},
-  onMouse: function (button, state) {},
-  onLook: function (dx, dy) {}
+  onKey: function (name, state) {
+    if (!window.AndroidBridge) return
+    if (state === 'down') AndroidBridge.keyDown(name)
+    else AndroidBridge.keyUp(name)
+  },
+  onMouse: function (button, state) {
+    if (!window.AndroidBridge) return
+    if (state === 'down') AndroidBridge.mouseDown(button)
+    else AndroidBridge.mouseUp(button)
+  },
+  onLook: function (dx, dy) {
+    if (window.AndroidBridge) AndroidBridge.look(dx, dy)
+  }
 }
 
 var bridge = window.MobileBridge
